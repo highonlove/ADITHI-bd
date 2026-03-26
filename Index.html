@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday Adithi 💛</title>
+
+<style>
+*{box-sizing:border-box;}
+body { margin:0; font-family:'Segoe UI',sans-serif; background:linear-gradient(135deg,#fff9c4,#ffe082); overflow:hidden; text-align:center; }
+
+#lockScreen { position:fixed; width:100%; height:100vh; background:#fff8e1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; }
+input { width:80%; max-width:250px; padding:12px; border-radius:20px; border:none; margin-top:10px; text-align:center; font-size:16px; }
+button { margin-top:15px; padding:12px 20px; border:none; border-radius:25px; background:#fbc02d; color:white; cursor:pointer; font-size:16px; }
+
+.container { display:none; padding:20px; max-width:500px; margin:auto; }
+.sunflower { width:100px; max-width:30%; animation:float 3s infinite; }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+h1 { color:#f9a825; font-size:1.8em; }
+p { font-size:1em; line-height:1.5; }
+
+.heart { position:absolute; font-size:18px; animation:rise 5s linear infinite; }
+@keyframes rise { 0%{transform:translateY(100vh);opacity:0;} 50%{opacity:1;} 100%{transform:translateY(-10vh);opacity:0;} }
+
+img.memory { width:100%; border-radius:15px; margin-top:15px; }
+
+#lovePopup {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:#fffde7;
+  padding:20px;
+  border-radius:20px;
+  width:85%;
+  max-width:300px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  transition:0.4s ease;
+}
+
+#lovePopup.show { transform:translate(-50%,-50%) scale(1); }
+
+#lovePopup h2 { color:#f9a825; font-size:1.5em; }
+
+#overlay {
+  position:fixed;
+  width:100%; height:100vh;
+  background:rgba(0,0,0,0.4);
+  top:0; left:0;
+  display:none;
+}
+
+#overlay.show { display:block; }
+
+@media (max-width:480px){
+  h1{font-size:1.5em;}
+  p{font-size:0.95em;}
+  button{width:90%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+  <h2>Enter Password 💛</h2>
+  <input type="password" id="password" placeholder="Enter here">
+  <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<div class="container" id="mainContent">
+  <img class="sunflower" src="https://cdn-icons-png.flaticon.com/512/766/766212.png">
+  <h1>Happy Birthday, Adithi 🌻</h1>
+  <p id="message"></p>
+  
+  <button onclick="startSurprise()">Tap for Surprise 💛</button>
+  <button onclick="showLovePopup()">Extra Surprise 💛</button>
+
+  <img class="memory" src="YOUR_IMAGE_HERE.jpg" alt="memory">
+</div>
+
+<div id="overlay" onclick="closePopup()"></div>
+
+<div id="lovePopup">
+  <h2>I love you moree 💛🌻</h2>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const correctPassword = "0331";
+
+function checkPassword() {
+  let input = document.getElementById("password").value;
+  if(input === correctPassword) {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgMusic").play();
+  } else {
+    alert("Wrong password 💛");
+  }
+}
+
+const text = "Adithi, you are the sunshine that brightens my world 🌻. Every moment with you feels warm, peaceful, and full of love. Your smile is my favorite thing, and your happiness means everything to me. On your special day, I just want you to know how deeply you are loved and how lucky I am to have you. May your life always bloom like a sunflower — strong, beautiful, and always facing the light. 💛";
+
+let i = 0;
+
+function startSurprise() {
+  document.getElementById("message").innerHTML = "";
+  i = 0;
+  typeWriter();
+}
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '🌻';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+function showLovePopup() {
+  document.getElementById("lovePopup").classList.add("show");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closePopup() {
+  document.getElementById("lovePopup").classList.remove("show");
+  document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
